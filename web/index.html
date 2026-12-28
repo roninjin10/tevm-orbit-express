@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101320">
+<title>Orbit Express · Dispatch</title>
+<link rel="stylesheet" href="./orbit.css">
+<link rel="icon" href="./mark.svg">
+<script type="module" src="./desk.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <h1><img src="./mark.svg" alt="">Orbit<span>Express</span></h1>
+    <nav aria-label="Game">
+      <button data-do="guide"><i data-icon="help"></i>How to play</button>
+      <button data-do="campaign"><i data-icon="folder"></i>Campaign</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-busy="true">
+  <div id="error" role="alert"></div>
+  <div id="notice" role="status">Starting local Tevm…</div>
+  <div id="game" hidden>
+    <section id="summary" aria-label="Mission progress"></section>
+    <div id="transport"></div>
+    <div class="layout">
+      <section class="chart" aria-label="Orbital map">
+        <div class="space">
+          <div class="coordinates"><i data-icon="crosshair"></i> Halo system</div>
+          <div class="sky">
+            <svg class="orbits" viewBox="0 0 720 420" preserveAspectRatio="none" aria-hidden="true">
+              <g id="stars"></g>
+              <g fill="none" stroke="#65799f" stroke-width="1">
+                <ellipse cx="360" cy="210" rx="324" ry="153" transform="rotate(-13 360 210)" opacity=".44"/>
+                <ellipse cx="360" cy="210" rx="230" ry="116" transform="rotate(38 360 210)" opacity=".32"/>
+                <ellipse cx="360" cy="210" rx="274" ry="143" transform="rotate(-43 360 210)" opacity=".45" stroke-dasharray="4 6"/>
+                <circle cx="360" cy="210" r="98" stroke-dasharray="4 6" opacity=".55"/>
+              </g>
+              <path id="course" class="flow" fill="none" stroke="#ffb36a" stroke-width="2.6" stroke-dasharray="7 6"/>
+            </svg>
+            <div id="ports"></div>
+            <div id="ships"></div>
+          </div>
+          <div class="legend"><span>●</span> <span id="route-label">Select a port</span></div>
+        </div>
+        <div id="windows"></div>
+      </section>
+      <section id="desk" aria-label="Dispatch desk"></section>
+    </div>
+    <section class="history" aria-label="Flight log">
+      <div class="bar">
+        <h2>Flight log</h2>
+        <div class="tools">
+          <button data-do="sample"><i data-icon="play"></i>Play example</button>
+          <button data-do="replay"><i data-icon="replay"></i>Replay</button>
+          <button data-do="undo"><i data-icon="undo"></i>Undo</button>
+          <button data-do="reset"><i data-icon="reset"></i>Restart</button>
+        </div>
+      </div>
+      <div id="log"></div>
+    </section>
+  </div>
+</main>
+<footer class="wrap"><span><b></b> Local Tevm</span><span id="saving">No wallet required</span></footer>
+<dialog aria-labelledby="modal-title"><div id="modal"></div></dialog>
+<noscript>This game needs JavaScript and a browser with module workers.</noscript>
+</body>
+</html>
